@@ -1,0 +1,87 @@
+---
+description: Модульная архитектура - независимые модули, контракты, registry pattern
+alwaysApply: true
+---
+
+# 02_GPT-MODULAR - Модульная архитектура
+
+## ПРИНЦИПЫ
+
+- Каждый модуль независим
+- Удаление модуля НЕ ломает систему
+- Модули общаются ТОЛЬКО через core/registry
+- Нет прямых зависимостей между модулями
+- Core стабилен, модули заменяемы
+
+## СТРУКТУРА
+
+```
+src/
+├── core/           # СТАБИЛЬНО
+│   ├── base.ts     # Module interface
+│   ├── registry.ts # Управление модулями
+│   └── utils.ts    # Утилиты
+├── modules/        # ЗАМЕНЯЕМЫ
+│   └── [name]/
+│       └── module.ts
+├── shared/         # Общие
+│   ├── config/
+│   └── types/
+└── main.ts
+```
+
+## КОНТРАКТ МОДУЛЯ (ОБЯЗАТЕЛЬНО)
+
+```typescript
+interface Module {
+  getName(): string;           // Имя
+  init(): Promise<void>;       // Инициализация (без логики!)
+  execute(): Promise<Result>;  // Выполнение
+  cleanup(): void;             // Очистка (идемпотентная)
+  getDependencies(): string[]; // Зависимости
+}
+```
+
+## ПРАВИЛА
+
+- `init()` - НЕ выполнять бизнес-логику
+- `execute()` - НЕ мутировать глобальное состояние
+- `cleanup()` - безопасен для многократного вызова
+- Циклические зависимости - ЗАПРЕЩЕНЫ
+
+## REGISTRY
+
+```typescript
+import { registry } from './core';
+
+registry.register(module);
+await registry.initAll();
+await registry.runAll();
+registry.cleanupAll();
+```
+
+## ОБРАБОТКА ОШИБОК
+
+| Компонент | Ошибка | Действие |
+|-----------|--------|----------|
+| registry | дубликат | throw error |
+| registry | init failure | log + skip |
+| registry | circular | prevent |
+| module | runtime | catch + report |
+| main | bootstrap | exit 1 |
+
+## ЗАПРЕЩЕНО
+
+```
+❌ Прямой импорт модуля из модуля
+❌ Изменение core во время работы
+❌ Циклические зависимости
+❌ Глобальное состояние в модулях
+```
+
+## СОЗДАНИЕ МОДУЛЯ
+
+1. Создать в `src/modules/[name]/`
+2. Реализовать контракт Module
+3. Зарегистрировать в registry
+4. Обновить docs/ProjectIndex.md
