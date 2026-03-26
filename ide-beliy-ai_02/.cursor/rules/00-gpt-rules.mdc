@@ -1,0 +1,108 @@
+---
+description: Главные правила разработки для AI - именование, функции, ошибки, безопасность
+alwaysApply: true
+---
+
+# 00_GPT-RULES - ИНСТРУКЦИЯ ДЛЯ AI
+
+## КРИТИЧНО: ЧИТАЙ И СЛЕДУЙ ЭТИМ ПРАВИЛАМ!
+
+## СТРУКТУРА ПРОЕКТА
+
+```
+src/
+  core/          - главная бизнес-логика
+  modules/       - независимые модули (можно удалить без поломки)
+  shared/        - общие компоненты
+  config/        - конфигурация
+  utils/         - вспомогательные функции
+tests/           - тесты (обязательно)
+docs/            - документация
+logs/            - логи (GPT-оптимизированные)
+```
+
+**ПРИНЦИП:** Каждый модуль независим. Удаление одного не ломает другие.
+
+## ПРАВИЛА ИМЕНОВАНИЯ
+
+| Тип | Формат | Пример |
+|-----|--------|--------|
+| Класс/Компонент | PascalCase | `UserProfile` |
+| Функция/метод | camelCase | `calculateTotal` |
+| Boolean | is/has/should | `isLoading` |
+| Константа | UPPER_SNAKE_CASE | `MAX_ITEMS` |
+
+## ФУНКЦИИ
+
+- Одна функция = одна задача
+- Максимум 50 строк
+- Максимум 3-4 параметра (если больше → объект)
+
+## ОБРАБОТКА ОШИБОК - ОБЯЗАТЕЛЬНО!
+
+```typescript
+import { log } from './utils/logger';
+
+try {
+    const data = await fetchData();
+} catch (error) {
+    log(error, 'const data = await fetchData();', {
+        'userId': userId
+    });
+    throw error;
+}
+```
+
+## КОНСТАНТЫ - НЕТ магическим числам
+
+```typescript
+const MAX_RETRY = 3;
+if (attempts > MAX_RETRY) { retry(); }
+// НЕ: if (attempts > 3)
+```
+
+## ЗАПРЕЩЕНО
+
+```
+❌ console.log()              → log()
+❌ console.error()            → log()
+❌ var                        → const/let
+❌ eval()                     → ОПАСНО
+❌ try {} catch(e) {}         → логировать + throw
+❌ if (x === 3)               → константа
+❌ const SECRET = 'key'       → .env
+```
+
+## ИСПОЛЬЗУЙ
+
+```
+✅ log(error, code, vars)     → формат {f,e,c,ctx}
+✅ const / let
+✅ try/catch + log() + throw
+✅ const STATUS = 3
+✅ process.env.SECRET
+```
+
+## REACT: Структура компонента
+
+```typescript
+const Component = ({ title }) => {
+    // 1. Context
+    // 2. State
+    // 3. Refs
+    // 4. Effects
+    // 5. Handlers
+    // 6. Early returns
+    // 7. Main render
+};
+```
+
+## ЧЕКЛИСТ
+
+- [ ] Правила именования?
+- [ ] Обработка ошибок через log()?
+- [ ] Нет console.log?
+- [ ] Нет магических чисел?
+- [ ] Функции <50 строк?
+
+**Если "нет" - СПРОСИ!**

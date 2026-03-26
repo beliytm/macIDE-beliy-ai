@@ -1,0 +1,106 @@
+---
+description: Модульная архитектура - независимые модули, контракты, registry pattern
+alwaysApply: true
+---
+
+# 02_GPT-MODULAR - Модульная архитектура
+
+## ПРИНЦИПЫ
+
+- Каждый модуль независим
+- Удаление модуля НЕ ломает систему
+- Модули общаются ТОЛЬКО через core/registry
+- Нет прямых зависимостей между модулями
+- Core стабилен, модули заменяемы
+
+## GPT-IGNORE (КРИТИЧНО)
+
+При создании проекта ВСЕГДА создавать:
+1. `.cursorignore` - авто-игнор для Cursor
+2. `.gptignore` - универсальный маркер
+3. `_ref/` папка - справка (НЕ читать)
+
+НЕ ЧИТАТЬ:
+- `_ref/` - справка, не меняется
+- `node_modules/`, `dist/`, `target/`
+- `*.lock`, `*.png`, `*.ico`
+
+## СТРУКТУРА
+
+```
+project/
+├── .cursorignore    # Cursor игнорирует
+├── .gptignore       # GPT игнорирует
+├── _ref/            # Справка (НЕ читать)
+├── src/
+│   ├── core/        # СТАБИЛЬНО
+│   │   ├── base.ts
+│   │   ├── registry.ts
+│   │   └── utils.ts
+│   ├── modules/     # ЗАМЕНЯЕМЫ
+│   │   └── [name]/
+│   │       └── module.ts
+│   ├── shared/
+│   │   ├── config/
+│   │   └── types/
+│   └── main.ts
+├── tests/
+├── docs/
+└── logs/
+```
+
+## КОНТРАКТ МОДУЛЯ (ОБЯЗАТЕЛЬНО)
+
+```typescript
+interface Module {
+  getName(): string;           // Имя
+  init(): Promise<void>;       // Инициализация (без логики!)
+  execute(): Promise<Result>;  // Выполнение
+  cleanup(): void;             // Очистка (идемпотентная)
+  getDependencies(): string[]; // Зависимости
+}
+```
+
+## ПРАВИЛА
+
+- `init()` - НЕ выполнять бизнес-логику
+- `execute()` - НЕ мутировать глобальное состояние
+- `cleanup()` - безопасен для многократного вызова
+- Циклические зависимости - ЗАПРЕЩЕНЫ
+
+## REGISTRY
+
+```typescript
+import { registry } from './core';
+
+registry.register(module);
+await registry.initAll();
+await registry.runAll();
+registry.cleanupAll();
+```
+
+## ОБРАБОТКА ОШИБОК
+
+| Компонент | Ошибка | Действие |
+|-----------|--------|----------|
+| registry | дубликат | throw error |
+| registry | init failure | log + skip |
+| registry | circular | prevent |
+| module | runtime | catch + report |
+| main | bootstrap | exit 1 |
+
+## ЗАПРЕЩЕНО
+
+```
+❌ Прямой импорт модуля из модуля
+❌ Изменение core во время работы
+❌ Циклические зависимости
+❌ Глобальное состояние в модулях
+```
+
+## СОЗДАНИЕ МОДУЛЯ
+
+1. Создать в `src/modules/[name]/`
+2. Реализовать контракт Module
+3. Зарегистрировать в registry
+4. Обновить docs/ProjectIndex.md

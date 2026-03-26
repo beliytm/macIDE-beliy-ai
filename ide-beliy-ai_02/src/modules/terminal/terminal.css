@@ -1,0 +1,30 @@
+/**
+ * TERMINAL STYLES
+ */
+
+.terminal-container {
+  width: 100%;
+  height: 100%;
+  background-color: #1e1e1e;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.terminal-body {
+  flex: 1;
+  padding: 4px 8px;
+  overflow: hidden;
+}
+
+.terminal-body .xterm {
+  height: 100%;
+}
+
+.terminal-body .xterm-viewport {
+  overflow-y: auto !important;
+}
+
+.terminal-body .xterm-screen {
+  height: 100% !important;
+}

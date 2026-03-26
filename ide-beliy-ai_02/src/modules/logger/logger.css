@@ -1,0 +1,155 @@
+/**
+ * LOGGER PANEL STYLES - Terminal Style
+ */
+
+.logger-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #1e1e1e;
+  color: #cccccc;
+  font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+  font-size: 12px;
+}
+
+/* Toolbar */
+.logger-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  background: #252526;
+  border-bottom: 1px solid #3c3c3c;
+  min-height: 28px;
+}
+
+.logger-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logger-info__count {
+  color: #969696;
+  font-size: 11px;
+}
+
+.logger-info__hint {
+  color: #5a5a5a;
+  font-size: 10px;
+}
+
+.logger-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.logger-btn {
+  background: transparent;
+  border: 1px solid #3c3c3c;
+  color: #969696;
+  font-size: 11px;
+  padding: 2px 10px;
+  cursor: pointer;
+  border-radius: 3px;
+  font-family: inherit;
+}
+
+.logger-btn:hover:not(:disabled) {
+  background: #3c3c3c;
+  color: #fff;
+}
+
+.logger-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.logger-btn--success {
+  background: #2ea043;
+  border-color: #2ea043;
+  color: #fff;
+}
+
+/* Terminal Output */
+.logger-terminal {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  background: #1e1e1e;
+}
+
+.logger-terminal__empty {
+  color: #5a5a5a;
+  padding: 4px 0;
+}
+
+.logger-terminal__prompt {
+  color: #6a9955;
+  margin-right: 8px;
+}
+
+.logger-terminal__output {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.logger-terminal__line {
+  display: flex;
+  align-items: flex-start;
+  padding: 2px 0;
+  line-height: 1.4;
+  word-break: break-all;
+}
+
+.logger-terminal__prefix {
+  color: #6a6a6a;
+  margin-right: 8px;
+  flex-shrink: 0;
+  font-size: 11px;
+}
+
+.logger-terminal__line--error .logger-terminal__prefix {
+  color: #f48771;
+}
+
+.logger-terminal__line--warn .logger-terminal__prefix {
+  color: #cca700;
+}
+
+.logger-terminal__line--info .logger-terminal__prefix {
+  color: #75beff;
+}
+
+.logger-terminal__json {
+  color: #9cdcfe;
+  font-size: 11px;
+  user-select: text;
+}
+
+.logger-terminal__line--error .logger-terminal__json {
+  color: #f48771;
+}
+
+.logger-terminal__line--warn .logger-terminal__json {
+  color: #cca700;
+}
+
+/* Scrollbar */
+.logger-terminal::-webkit-scrollbar {
+  width: 8px;
+}
+
+.logger-terminal::-webkit-scrollbar-track {
+  background: #1e1e1e;
+}
+
+.logger-terminal::-webkit-scrollbar-thumb {
+  background: #424242;
+  border-radius: 4px;
+}
+
+.logger-terminal::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}

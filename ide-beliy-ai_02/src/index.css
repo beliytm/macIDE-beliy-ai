@@ -1,0 +1,148 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+}
+
+.app {
+  width: 100%;
+  height: 100%;
+  background: #1e1e1e;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Основная область редактора */
+.app__main {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.app__editor-placeholder {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #5a5a5a;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+}
+
+/* Панель терминала внизу */
+.app__panel {
+  background: #1e1e1e;
+  border-top: 1px solid #3c3c3c;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.app__panel--open {
+  min-height: 100px;
+}
+
+/* Resize handle */
+.app__panel-resize {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  cursor: ns-resize;
+  z-index: 10;
+}
+
+.app__panel-resize:hover {
+  background: rgba(0, 127, 212, 0.5);
+}
+
+.app__panel-resize:active {
+  background: #007fd4;
+}
+
+.app__panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #252526;
+  border-bottom: 1px solid #3c3c3c;
+  padding: 0 8px;
+  height: 35px;
+  min-height: 35px;
+}
+
+.app__panel-tabs {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.app__panel-tab {
+  background: none;
+  border: none;
+  color: #969696;
+  font-size: 11px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  padding: 8px 12px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.app__panel-tab--active {
+  color: #fff;
+  border-bottom: 1px solid #fff;
+}
+
+.app__panel-tab:hover {
+  color: #fff;
+}
+
+.app__panel-tab-badge {
+  background: #f48771;
+  color: #fff;
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 8px;
+  margin-left: 6px;
+  font-weight: 600;
+}
+
+.app__panel-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.app__panel-btn {
+  background: none;
+  border: none;
+  color: #969696;
+  font-size: 16px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.app__panel-btn:hover {
+  background: #3c3c3c;
+  color: #fff;
+}
+
+.app__panel-content {
+  flex: 1;
+  overflow: hidden;
+}
